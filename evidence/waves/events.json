@@ -1,0 +1,14 @@
+{
+  "configuration": "baseline",
+  "case": "hazard",
+  "wait_profile": [
+    0,
+    3,
+    0
+  ],
+  "vcd_sha256": "c639b7c53c0eaecf50f8671cd6c0af642d299f3c34e512568998fdadafaa8602",
+  "interlock_cycle": 9,
+  "load_ack_cycle": 13,
+  "redirect_cycle": 30,
+  "redirect_target_hex": "0x00000024"
+}

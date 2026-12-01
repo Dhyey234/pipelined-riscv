@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="453" viewBox="0 0 1100 453" role="img">
+<title>Taken branch recovery</title>
+<desc>C redirects fetch to 0x24 and clears the younger ID and EX entries.</desc>
+<rect width="1100" height="453" fill="#fbfdff"/>
+<text x="30" y="37" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#18304a">Taken branch recovery</text>
+<text x="30" y="63" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#365672">C redirects fetch to 0x24 and clears the younger ID and EX entries.</text>
+<line x1="492.67" y1="104" x2="492.67" y2="426" stroke="#bc7a4d" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="496.67" y="95" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#83502e">C</text>
+<line x1="205.0" y1="122" x2="205.0" y2="430" stroke="#d5e0ec" stroke-width="1"/>
+<text x="209.0" y="119" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#546b82">cycle 27</text>
+<line x1="300.89" y1="122" x2="300.89" y2="430" stroke="#d5e0ec" stroke-width="1"/>
+<text x="304.89" y="119" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#546b82">cycle 28</text>
+<line x1="396.78" y1="122" x2="396.78" y2="430" stroke="#d5e0ec" stroke-width="1"/>
+<text x="400.78" y="119" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#546b82">cycle 29</text>
+<line x1="492.67" y1="122" x2="492.67" y2="430" stroke="#d5e0ec" stroke-width="1"/>
+<text x="496.67" y="119" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#546b82">cycle 30</text>
+<line x1="588.56" y1="122" x2="588.56" y2="430" stroke="#d5e0ec" stroke-width="1"/>
+<text x="592.56" y="119" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#546b82">cycle 31</text>
+<line x1="684.44" y1="122" x2="684.44" y2="430" stroke="#d5e0ec" stroke-width="1"/>
+<text x="688.44" y="119" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#546b82">cycle 32</text>
+<line x1="780.33" y1="122" x2="780.33" y2="430" stroke="#d5e0ec" stroke-width="1"/>
+<text x="784.33" y="119" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#546b82">cycle 33</text>
+<line x1="876.22" y1="122" x2="876.22" y2="430" stroke="#d5e0ec" stroke-width="1"/>
+<text x="880.22" y="119" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#546b82">cycle 34</text>
+<line x1="972.11" y1="122" x2="972.11" y2="430" stroke="#d5e0ec" stroke-width="1"/>
+<text x="976.11" y="119" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#546b82">cycle 35</text>
+<line x1="1068.0" y1="122" x2="1068.0" y2="430" stroke="#d5e0ec" stroke-width="1"/>
+<text x="30" y="149" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#18304a">clock</text>
+<path d="M 205.0,137 H 252.94 V 152 H 300.89 V 137 H 348.83 V 152 H 396.78 V 137 H 444.72 V 152 H 492.67 V 137 H 540.61 V 152 H 588.56 V 137 H 636.5 V 152 H 684.44 V 137 H 732.39 V 152 H 780.33 V 137 H 828.28 V 152 H 876.22 V 137 H 924.17 V 152 H 972.11 V 137 H 1020.06 V 152 H 1068.0 V 152" stroke="#276780" stroke-width="2" fill="none"/>
+<text x="30" y="185" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#18304a">EX redirect</text>
+<path d="M 205.0,188 H 396.78 V 173 H 492.67 V 188 H 780.33 V 173 H 876.22 V 188 H 1068.0 V 188" stroke="#865332" stroke-width="2" fill="none"/>
+<text x="30" y="221" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#18304a">ID valid</text>
+<path d="M 205.0,209 H 492.67 V 224 H 588.56 V 209 H 876.22 V 224 H 972.11 V 209 H 1068.0 V 209" stroke="#276780" stroke-width="2" fill="none"/>
+<text x="30" y="257" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#18304a">EX valid</text>
+<path d="M 205.0,245 H 492.67 V 260 H 684.44 V 245 H 876.22 V 260 H 1068.0 V 260" stroke="#276780" stroke-width="2" fill="none"/>
+<text x="30" y="293" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#18304a">IF accepts word</text>
+<path d="M 205.0,296 H 252.94 V 281 H 396.78 V 296 H 540.61 V 281 H 780.33 V 296 H 924.17 V 281 H 1068.0 V 281" stroke="#276780" stroke-width="2" fill="none"/>
+<text x="30" y="329" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#18304a">fetch PC</text>
+<rect x="205.0" y="315" width="95.89" height="20" fill="#eaf1f9" stroke="#89a5bf"/>
+<text x="211.0" y="329" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#1c496e">0x28</text>
+<rect x="300.89" y="315" width="95.89" height="20" fill="#eaf1f9" stroke="#89a5bf"/>
+<text x="306.89" y="329" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#1c496e">0x2c</text>
+<rect x="396.78" y="315" width="95.89" height="20" fill="#eaf1f9" stroke="#89a5bf"/>
+<text x="402.78" y="329" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#1c496e">0x30</text>
+<rect x="492.67" y="315" width="95.89" height="20" fill="#eaf1f9" stroke="#89a5bf"/>
+<text x="498.67" y="329" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#1c496e">0x24</text>
+<rect x="588.56" y="315" width="95.88" height="20" fill="#eaf1f9" stroke="#89a5bf"/>
+<text x="594.56" y="329" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#1c496e">0x28</text>
+<rect x="684.44" y="315" width="95.89" height="20" fill="#eaf1f9" stroke="#89a5bf"/>
+<text x="690.44" y="329" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#1c496e">0x2c</text>
+<rect x="780.33" y="315" width="95.89" height="20" fill="#eaf1f9" stroke="#89a5bf"/>
+<text x="786.33" y="329" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#1c496e">0x30</text>
+<rect x="876.22" y="315" width="95.89" height="20" fill="#eaf1f9" stroke="#89a5bf"/>
+<text x="882.22" y="329" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#1c496e">0x24</text>
+<rect x="972.11" y="315" width="95.89" height="20" fill="#eaf1f9" stroke="#89a5bf"/>
+<text x="978.11" y="329" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#1c496e">0x28</text>
+<text x="30" y="365" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#18304a">retire valid</text>
+<path d="M 205.0,368 H 300.89 V 353 H 684.44 V 368 H 876.22 V 353 H 1068.0 V 353" stroke="#276780" stroke-width="2" fill="none"/>
+<text x="30" y="401" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#18304a">retire PC</text>
+<rect x="205.0" y="387" width="95.89" height="20" fill="#eaf1f9" stroke="#89a5bf"/>
+<text x="211.0" y="401" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#1c496e">0x18</text>
+<rect x="300.89" y="387" width="95.89" height="20" fill="#eaf1f9" stroke="#89a5bf"/>
+<text x="306.89" y="401" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#1c496e">0x1c</text>
+<rect x="396.78" y="387" width="95.89" height="20" fill="#eaf1f9" stroke="#89a5bf"/>
+<text x="402.78" y="401" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#1c496e">0x20</text>
+<rect x="492.67" y="387" width="95.89" height="20" fill="#eaf1f9" stroke="#89a5bf"/>
+<text x="498.67" y="401" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#1c496e">0x24</text>
+<rect x="588.56" y="387" width="191.77" height="20" fill="#eaf1f9" stroke="#89a5bf"/>
+<text x="594.56" y="401" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#1c496e">0x28</text>
+<rect x="780.33" y="387" width="95.89" height="20" fill="#eaf1f9" stroke="#89a5bf"/>
+<text x="786.33" y="401" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#1c496e">0x2c</text>
+<rect x="876.22" y="387" width="95.89" height="20" fill="#eaf1f9" stroke="#89a5bf"/>
+<text x="882.22" y="401" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#1c496e">0x24</text>
+<rect x="972.11" y="387" width="95.89" height="20" fill="#eaf1f9" stroke="#89a5bf"/>
+<text x="978.11" y="401" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#1c496e">0x28</text>
+</svg>

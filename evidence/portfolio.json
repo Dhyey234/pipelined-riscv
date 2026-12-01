@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "project": "ApexRV",
+  "isa": "RV32I",
+  "pipeline": [
+    "IF",
+    "ID",
+    "EX",
+    "MEM",
+    "WB"
+  ],
+  "artifacts": {
+    "verification": "verification.json",
+    "benchmarks": "benchmarks.json",
+    "fpga": "fpga.json",
+    "wave_events": "waves/events.json",
+    "raw_vcd_gzip": "waves/hazard.vcd.gz"
+  },
+  "verification_runs": 1029,
+  "retirement_comparisons": 302337,
+  "benchmark_rows": 42,
+  "routed_configurations": 7,
+  "wave_vcd_sha256": "c639b7c53c0eaecf50f8671cd6c0af642d299f3c34e512568998fdadafaa8602",
+  "source_sha256": {
+    "Makefile": "4342ef5a36b4fe2cb1bb615708ff48dbad1424d0f574b94dc2799560930232e6",
+    "rtl/apex_core.sv": "0adf41aa2220f7e3b9854b2c16205b8ea040cdd4da89a2d034bebb68f072474d",
+    "rtl/apex_decode.sv": "a56e9f633a4b9b29892083c5e269685dee55e6cccf27e7345a79725aceaa2f77",
+    "rtl/apex_execute.sv": "0d80ed2cf39b9214ad3e43924b9a2b33cf89443b64bd46ef06d5827b0b5a0968",
+    "rtl/apex_predict.sv": "246b9f66302f1aa1f64a51f82dcea35934c914a5f78e187a696af1b3bcd88bcc",
+    "rtl/apex_word_cache.sv": "dd482c1c2d70cc2b2649140d0483f20d422d2006c1bb959c20025240a1747244",
+    "scripts/benchmark.py": "9e44579e77abbb5fae3addc81d758dc62844af6fc2bd70aa215c4a2c82140bd4",
+    "scripts/bootstrap-wsl.sh": "1192071e89ccb58211c76e45a350999542316164b968fe0398e0876f7d8e3838",
+    "scripts/configs.json": "dca0b9c3f8aff0fd66cad67d4388cb0e009e1640ad273c53bb69fc1e359f7c26",
+    "scripts/export.py": "d292b44d24ee3d7a58e47684df792ae24e5ac4377fcfe8e97ee03b1d05579469",
+    "scripts/fpga.py": "479fc8ceda1b806a479c8b007c19e88e08f08a91643fb66e6ce13d6e0620c464",
+    "scripts/wave.py": "f97c9a6c8c677f5e10e589caf015c025b6af99d6a36a4d451b7bb861858a7bd7",
+    "sim/main.cpp": "2bd37db17f0337c137c6e0ae4aaa2f8af76168fd92ede2e0a38a9cc850dd83f5",
+    "verify/model.py": "8c262bbc2c7d032d48077ac8c708e43f67eabc40f6b3a8f52a621043e01e59a9",
+    "verify/programs.py": "d99021b0c0be67cce115777be07d2ed2a68ddf100c447988252016332e768fbc",
+    "verify/run.py": "eabc27d0ec862e12b4f9041229bf44e793d6cbc86536872d2b7b419920ff8270",
+    "workloads/array_reuse.c": "4b318743762f3ba297f80bd22323f79e08d150aaad28e8aaee3277e4f7dc4c56",
+    "workloads/branch_mix.c": "7c2ab5136f76242f0717853217e2183316963d7ca57f8a65e069d3d7c77d5895",
+    "workloads/link.ld": "a81582ef694ef3422d7649634a7a334026f576283a7aa372046581e50b4d54f3",
+    "workloads/pointer_chase.c": "b6a0f81d4ee88e21e1943954323d39c9630b2d72152efd04a1b28dfadd62b7e4",
+    "workloads/start.S": "b9a81a9f0774bc6b82aa73714d3a501a666cd92f972ae27ba13a928e17d17890"
+  }
+}

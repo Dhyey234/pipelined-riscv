@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "configurations": [
+    {
+      "status": "pass",
+      "configuration": "baseline",
+      "programs": 49,
+      "runs": 147,
+      "random_seeds": 24,
+      "retirement_comparisons": 43191,
+      "memory_profiles": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          2,
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "status": "pass",
+      "configuration": "static",
+      "programs": 49,
+      "runs": 147,
+      "random_seeds": 24,
+      "retirement_comparisons": 43191,
+      "memory_profiles": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          2,
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "status": "pass",
+      "configuration": "dynamic",
+      "programs": 49,
+      "runs": 147,
+      "random_seeds": 24,
+      "retirement_comparisons": 43191,
+      "memory_profiles": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          2,
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "status": "pass",
+      "configuration": "icache",
+      "programs": 49,
+      "runs": 147,
+      "random_seeds": 24,
+      "retirement_comparisons": 43191,
+      "memory_profiles": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          2,
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "status": "pass",
+      "configuration": "dcache",
+      "programs": 49,
+      "runs": 147,
+      "random_seeds": 24,
+      "retirement_comparisons": 43191,
+      "memory_profiles": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          2,
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "status": "pass",
+      "configuration": "combined",
+      "programs": 49,
+      "runs": 147,
+      "random_seeds": 24,
+      "retirement_comparisons": 43191,
+      "memory_profiles": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          2,
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "status": "pass",
+      "configuration": "compact",
+      "programs": 49,
+      "runs": 147,
+      "random_seeds": 24,
+      "retirement_comparisons": 43191,
+      "memory_profiles": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          2,
+          4,
+          3
+        ]
+      ]
+    }
+  ]
+}
