@@ -1,4 +1,4 @@
-# ApexRV development
+# Five-Stage Pipelined RISC-V Processor development
 
 - Run commands from the repository root in Ubuntu WSL. Keep builds at two jobs or fewer. Work in this repository and keep Git history local.
 - Establish architectural correctness before tuning. Run the baseline differential suite after changing shared RTL, then test every affected configuration.

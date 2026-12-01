@@ -1,16 +1,37 @@
-# ApexRV
+# Five-Stage Pipelined RISC-V Processor
 
-ApexRV is a synthesizable five-stage RV32I processor with selectable branch prediction and independent instruction and data caches. The same core is exercised by an architectural differential checker and mapped to a Lattice ECP5 for estimated area and timing.
+Five-Stage Pipelined RISC-V Processor is a synthesizable five-stage RV32I processor with selectable branch prediction and independent instruction and data caches. The same core is exercised by an architectural differential checker and mapped to a Lattice ECP5 for estimated area and timing.
 
-![ApexRV pipeline](docs/diagrams/pipeline.svg)
+![Five-stage RISC-V pipeline](docs/diagrams/pipeline.svg)
 
-## Reproduce on Ubuntu WSL
+The pipeline forwards operands and stalls on hazards or memory waits. A retirement trace and external writes allow the reference interpreter to compare architectural behavior even when a cache or predictor changes internal timing. [Pipeline and memory system](ARCHITECTURE.md)
 
-The flow uses GNU Make, Python 3.10 or newer, a host C++ compiler, Verilator, and a RISC-V bare-metal GCC toolchain. Yosys and nextpnr-ecp5 are needed for FPGA estimates. Graphviz renders the architecture diagrams. Use the Ubuntu package names supported by your release.
+## Archived results
+
+| Check | Result and scope |
+| --- | --- |
+| Differential verification | 1,029 runs across seven configurations and 302,337 retired-instruction comparisons |
+| `array_reuse` simulation | 17,932 baseline cycles and 5,592 combined cycles with modeled 3/5-cycle I/D response waits |
+| ECP5 out-of-context route | 39.35 MHz estimated for the combined configuration under a 40 MHz target |
+
+The cycle comparison uses the same compiled workload. The FPGA estimate describes one routed core and does not establish board frequency or end-to-end application time. [Verification](evidence/verification.json) · [Workload data](evidence/benchmarks.json) · [FPGA reports](evidence/fpga.json)
+
+## Quick start
+
+On Ubuntu 26.04 x86-64 or WSL, the baseline smoke test uses GNU Make, Python 3.10+, a host C++ compiler, Verilator and the bare-metal RISC-V GCC and binutils toolchain. It regenerates the baseline simulator and runnable images. Record the compiler and Verilator versions when comparing results with the archive.
 
 ```bash
-sudo apt install make g++ python3 verilator gcc-riscv64-unknown-elf \
-  binutils-riscv64-unknown-elf yosys nextpnr-ecp5 graphviz
+sudo apt-get install make g++ python3 verilator gcc-riscv64-unknown-elf \
+  binutils-riscv64-unknown-elf
+make lint test
+```
+
+## Full verification and FPGA reproduction
+
+Install Yosys with ECP5 support, nextpnr-ecp5 with its chip database, and Graphviz for the optional stages.
+
+```bash
+sudo apt-get install yosys nextpnr-ecp5 graphviz
 ```
 
 For Ubuntu with the corresponding apt packages available, a no-root setup downloads and unpacks the tools under `build/tools`. Run the commands from the repository root in Bash. The bootstrap can relocate the chip database lookup in the extracted router copy for releases with a fixed system path.
@@ -55,5 +76,6 @@ gtkwave build/hazard.vcd             # optional viewer
 | [PORTFOLIO.md](PORTFOLIO.md) | Measured tradeoffs and evidence |
 | [PROGRESS.md](PROGRESS.md) | Milestones and limitations |
 | [AGENTS.md](AGENTS.md) | Repository development workflow |
+| [LICENSE](LICENSE), [notices](THIRD_PARTY_NOTICES.md), [release notes](CHANGELOG.md) | License and release scope |
 
-ApexRV uses a bare-metal terminal trap interface. Privileged execution, interrupts, CSRs, compressed instructions, multiplication and division, atomics, instruction-cache coherence, and misaligned data emulation are outside its hardware scope. FPGA results are out-of-context estimates for the core. The project has no board integration or hardware measurements.
+Five-Stage Pipelined RISC-V Processor uses a bare-metal terminal trap interface. Privileged execution, interrupts, CSRs, compressed instructions, multiplication and division, atomics, instruction-cache coherence, and misaligned data emulation are outside its hardware scope. FPGA results are out-of-context estimates for the core. The project has no board integration or hardware measurements.

@@ -1,4 +1,4 @@
-# ApexRV interview preparation
+# Five-Stage Pipelined RISC-V Processor interview preparation
 
 Draw the five stages from memory. For each stage, name one payload field and one event that may prevent it from advancing. Ground each answer in an instruction sequence, a waveform, or a measured result.
 
@@ -18,7 +18,7 @@ WB commits once and its valid bit clears while MEM, EX, and ID hold. An EX opera
 
 ### Can you flush an outstanding bus request?
 
-ApexRV's protocol requires stability until acknowledgement. Flush the younger pipeline entries immediately and redirect the logical fetch PC. Keep the old address on the bus until ready. A response for another address is discarded. The I-cache can retain the returned immutable word even if the pipeline discards it. Explain how this design would change if the fabric provided cancellable transaction IDs.
+Five-Stage Pipelined RISC-V Processor's protocol requires stability until acknowledgement. Flush the younger pipeline entries immediately and redirect the logical fetch PC. Keep the old address on the bus until ready. A response for another address is discarded. The I-cache can retain the returned immutable word even if the pipeline discards it. Explain how this design would change if the fabric provided cancellable transaction IDs.
 
 ### How does a precise trap avoid a wrong-path store?
 

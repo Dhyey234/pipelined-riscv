@@ -1,6 +1,6 @@
-# ApexRV portfolio
+# Five-Stage Pipelined RISC-V Processor portfolio
 
-ApexRV is a five-stage RV32I core built and verified in SystemVerilog. Its selectable predictor and split caches make individual microarchitecture changes measurable. The project uses a Python architectural interpreter, a Verilator bus and retirement checker, and an open ECP5 mapping and routing flow.
+Five-Stage Pipelined RISC-V Processor is a five-stage RV32I core built and verified in SystemVerilog. Its selectable predictor and split caches make individual microarchitecture changes measurable. The project uses a Python architectural interpreter, a Verilator bus and retirement checker, and an open ECP5 mapping and routing flow.
 
 ## Evidence
 

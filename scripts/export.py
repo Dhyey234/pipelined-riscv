@@ -1,4 +1,4 @@
-"""Package measured ApexRV evidence and name every input with its SHA-256 hash."""
+"""Package measured Five-Stage Pipelined RISC-V Processor evidence and name every input with its SHA-256 hash."""
 
 import argparse
 from hashlib import sha256
@@ -46,7 +46,7 @@ def export(build, out):
     wave = capture(build / "waves/baseline.vcd", out / "waves")
     index = {
         "schema_version": 1,
-        "project": "ApexRV",
+        "project": "Five-Stage Pipelined RISC-V Processor",
         "isa": "RV32I",
         "pipeline": ["IF", "ID", "EX", "MEM", "WB"],
         "artifacts": {"verification": "verification.json", "benchmarks": "benchmarks.json",
@@ -60,7 +60,7 @@ def export(build, out):
         "source_sha256": source_hashes(),
     }
     write(out / "portfolio.json", index)
-    print(f"Wrote ApexRV evidence to {out}")
+    print(f"Wrote Five-Stage Pipelined RISC-V Processor evidence to {out}")
 
 
 def main():

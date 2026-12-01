@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "project": "ApexRV",
+  "project": "Five-Stage Pipelined RISC-V Processor",
   "isa": "RV32I",
   "pipeline": [
     "IF",

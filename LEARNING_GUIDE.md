@@ -1,4 +1,4 @@
-# Learning ApexRV
+# Learning Five-Stage Pipelined RISC-V Processor
 
 Start with [the pipeline diagram](docs/diagrams/pipeline.svg) and run `make test`. Use the sections in order for a first pass. Return to the waveforms when you can predict what each stage should do at an edge.
 

@@ -1,4 +1,4 @@
-# ApexRV architecture
+# Five-Stage Pipelined RISC-V Processor architecture
 
 ![Five-stage pipeline showing the forward datapath, bypasses, memory ports and EX recovery](docs/diagrams/pipeline.svg)
 

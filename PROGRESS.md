@@ -1,4 +1,4 @@
-# ApexRV progress
+# Five-Stage Pipelined RISC-V Processor progress
 
 | Milestone | Evidence |
 | --- | --- |
@@ -13,3 +13,5 @@
 Validated in Ubuntu WSL using Verilator 5.032, RISC-V GCC 14.2.0, Yosys 0.52 and nextpnr 0.9. The tested no-root setup is in `scripts/bootstrap-wsl.sh`. No physical FPGA was available. FPGA synthesis and routing are core-only estimates. The functional evidence comes from the project's differential suite rather than an external conformance test or formal proof.
 
 See [portfolio results](PORTFOLIO.md) and [specification limits](SPEC.md).
+
+The v0.1.0 preparation check rebuilt the baseline simulator and workload images with freshly unpacked Ubuntu tool packages. It passed 147 runs across 49 programs and 43,191 retirement comparisons. The full seven-configuration results remain the archived evidence above.

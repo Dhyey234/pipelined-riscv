@@ -1,8 +1,8 @@
-# ApexRV specification
+# Five-Stage Pipelined RISC-V Processor specification
 
 ## Execution environment
 
-ApexRV is a single-hart, in-order implementation of the RV32I integer instruction semantics in a bare-metal execution environment. Reset starts at a four-byte-aligned `RESET_PC` (default zero) and clears the register file and counters. The address space is 32-bit and little-endian. Instructions are four bytes. Source and destination register zero always read as zero and discard writes.
+Five-Stage Pipelined RISC-V Processor is a single-hart, in-order implementation of the RV32I integer instruction semantics in a bare-metal execution environment. Reset starts at a four-byte-aligned `RESET_PC` (default zero) and clears the register file and counters. The address space is 32-bit and little-endian. Instructions are four bytes. Source and destination register zero always read as zero and discard writes.
 
 | Instruction family | Supported operations |
 | --- | --- |
