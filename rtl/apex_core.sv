@@ -1,5 +1,9 @@
 module apex_core #(
-    parameter [31:0] RESET_PC = 32'h0
+    parameter [31:0] RESET_PC = 32'h0,
+    parameter integer PREDICTOR = 0,
+    parameter integer BHT_BITS = 6,
+    parameter integer ICACHE_BITS = 0,
+    parameter integer DCACHE_BITS = 0
 ) (
     input  logic clk, reset,
     output logic i_req,
@@ -17,15 +21,19 @@ module apex_core #(
     output logic [31:0] retire_value, retire_store_addr, retire_store_data,
     output logic [3:0] retire_store_mask, trap_cause,
     output logic [31:0] cycles, retired, stall_cycles, load_stalls, memory_stalls,
-    output logic [31:0] fetch_stalls, branches, branch_misses, redirects
+    output logic [31:0] fetch_stalls, branches, branch_misses, redirects,
+    output logic [31:0] i_hits, i_misses, d_hits, d_misses,
+    output logic [31:0] i_bus_reads, d_bus_reads, d_bus_writes
 );
     typedef struct packed {
         logic valid;
-        logic [31:0] pc, insn;
+        logic [31:0] pc, insn, predicted_pc;
+        logic predicted_taken;
     } decode_stage_t;
     typedef struct packed {
         logic valid;
-        logic [31:0] pc, insn, a, b, imm;
+        logic [31:0] pc, insn, a, b, imm, predicted_pc;
+        logic predicted_taken;
         logic [4:0] rs1, rs2;
         logic writes_rd, lhs_pc, rhs_imm;
         logic [3:0] alu_op;
@@ -54,6 +62,31 @@ module apex_core #(
     logic [15:0] load_word;
     logic [31:0] load_result;
     logic wait_data, load_use, redirect, trap_ex, allow_fetch, fetch_fire;
+    logic fetch_req, fetch_ready, data_req, data_ready;
+    logic [31:0] fetch_data, data_read, fetched_insn, predicted_pc;
+    logic predicted_taken, train, i_hit, i_miss, d_hit, d_miss;
+
+    apex_word_cache #(.INDEX_BITS(ICACHE_BITS)) instruction_cache (
+        .clk, .reset, .cpu_req(fetch_req), .address(i_addr), .write_data(32'd0),
+        .write_strobe(4'd0), .cpu_ready(fetch_ready), .cpu_read_data(fetch_data),
+        .memory_req(i_req), .memory_ready(i_ready), .memory_read_data(i_rdata),
+        .read_hit(i_hit), .read_miss(i_miss)
+    );
+
+    apex_word_cache #(.INDEX_BITS(DCACHE_BITS)) data_cache (
+        .clk, .reset, .cpu_req(data_req), .address(d_addr), .write_data(d_wdata),
+        .write_strobe(d_wstrb), .cpu_ready(data_ready), .cpu_read_data(data_read),
+        .memory_req(d_req), .memory_ready(d_ready), .memory_read_data(d_rdata),
+        .read_hit(d_hit), .read_miss(d_miss)
+    );
+
+    assign fetched_insn = saved ? saved_insn : fetch_data;
+    assign train = ex.valid && ex.branch && !exec_trap && !wait_data;
+    apex_predict #(.MODE(PREDICTOR), .INDEX_BITS(BHT_BITS)) predictor (
+        .clk, .reset, .fetch_pc(pc), .fetch_insn(fetched_insn),
+        .predicted_pc, .predicted_taken, .train,
+        .branch_pc(ex.pc), .branch_taken(exec_branch_taken)
+    );
 
     apex_decode decoder (
         .insn(id.insn), .imm(decoded.imm),
@@ -72,6 +105,8 @@ module apex_core #(
     assign decoded.valid = id.valid;
     assign decoded.pc = id.pc;
     assign decoded.insn = id.insn;
+    assign decoded.predicted_pc = id.predicted_pc;
+    assign decoded.predicted_taken = id.predicted_taken;
     assign decoded.rs1 = id_rs1;
     assign decoded.rs2 = id_rs2;
     // A WB write and ID read can occur at the same edge.
@@ -103,19 +138,19 @@ module apex_core #(
         .store_mask(exec_store_mask), .trap(exec_trap), .cause(exec_cause), .branch_taken(exec_branch_taken)
     );
 
-    assign d_req = !reset && mem.valid && !mem.trap && (mem_load || |mem.store_mask);
+    assign data_req = !reset && mem.valid && !mem.trap && (mem_load || |mem.store_mask);
     assign d_addr = {mem.result[31:2], 2'b00};
     assign d_wdata = mem.store_data;
-    assign d_wstrb = d_req ? mem.store_mask : 4'd0;
-    assign wait_data = d_req && !d_ready;
-    assign load_word = 16'(d_rdata >> {mem.result[1:0], 3'b000});
+    assign d_wstrb = data_req ? mem.store_mask : 4'd0;
+    assign wait_data = data_req && !data_ready;
+    assign load_word = 16'(data_read >> {mem.result[1:0], 3'b000});
     always_comb begin
         case (mem.insn[14:12])
             0: load_result = {{24{load_word[7]}}, load_word[7:0]};
             1: load_result = {{16{load_word[15]}}, load_word[15:0]};
             4: load_result = {24'b0, load_word[7:0]};
             5: load_result = {16'b0, load_word[15:0]};
-            default: load_result = d_rdata;
+            default: load_result = data_read;
         endcase
     end
 
@@ -134,12 +169,12 @@ module apex_core #(
     assign load_use = ex.valid && ex.load && ex_rd != 0 && id.valid &&
                       (ex_rd == id_rs1 || ex_rd == id_rs2);
     assign trap_ex = ex.valid && exec_trap;
-    assign redirect = ex.valid && !exec_trap && exec_next_pc != ex.pc + 32'd4;
+    assign redirect = ex.valid && !exec_trap && exec_next_pc != ex.predicted_pc;
     assign allow_fetch = !reset && !stop_fetch && !wait_data &&
                          !trap_ex && !redirect && !load_use;
     assign i_addr = pending ? pending_addr : pc;
-    assign i_req = !reset && (pending || (allow_fetch && !saved));
-    assign fetch_fire = allow_fetch && (saved || (i_req && i_ready && i_addr == pc));
+    assign fetch_req = !reset && (pending || (allow_fetch && !saved));
+    assign fetch_fire = allow_fetch && (saved || (fetch_req && fetch_ready && i_addr == pc));
 
     always_ff @(posedge clk) begin
         if (reset) begin
@@ -163,18 +198,37 @@ module apex_core #(
             branches <= 0;
             branch_misses <= 0;
             redirects <= 0;
+            i_hits <= 0;
+            i_misses <= 0;
+            d_hits <= 0;
+            d_misses <= 0;
+            i_bus_reads <= 0;
+            d_bus_reads <= 0;
+            d_bus_writes <= 0;
         end else begin
-            if (i_req) begin
-                pending <= !i_ready;
+            if (fetch_req) begin
+                pending <= !fetch_ready;
                 pending_addr <= i_addr;
             end
-            if (i_req && i_ready && i_addr == pc && !allow_fetch && !stop_fetch) begin
+            if (fetch_req && fetch_ready && i_addr == pc && !allow_fetch && !stop_fetch) begin
                 saved <= 1;
-                saved_insn <= i_rdata;
+                saved_insn <= fetch_data;
             end
 
-            if (!halted)
+            if (!halted) begin
                 cycles <= cycles + 1;
+                if (i_hit) i_hits <= i_hits + 1;
+                if (i_miss) i_misses <= i_misses + 1;
+                if (d_hit) d_hits <= d_hits + 1;
+                if (d_miss) d_misses <= d_misses + 1;
+                if (i_req && i_ready) i_bus_reads <= i_bus_reads + 1;
+                if (d_req && d_ready) begin
+                    if (|d_wstrb)
+                        d_bus_writes <= d_bus_writes + 1;
+                    else
+                        d_bus_reads <= d_bus_reads + 1;
+                end
+            end
             if (trap_valid)
                 halted <= 1;
             if (retire_valid) begin
@@ -221,7 +275,7 @@ module apex_core #(
                 mem_load <= ex.load;
                 mem.trap <= exec_trap;
                 mem.branch <= ex.branch;
-                mem.branch_miss <= exec_branch_taken;
+                mem.branch_miss <= ex.branch && exec_branch_taken != ex.predicted_taken;
                 mem.redirected <= redirect;
 
                 if (trap_ex || redirect) begin
@@ -239,8 +293,10 @@ module apex_core #(
                     id.valid <= fetch_fire;
                     if (fetch_fire) begin
                         id.pc <= pc;
-                        id.insn <= saved ? saved_insn : i_rdata;
-                        pc <= pc + 32'd4;
+                        id.insn <= fetched_insn;
+                        id.predicted_pc <= predicted_pc;
+                        id.predicted_taken <= predicted_taken;
+                        pc <= predicted_pc;
                         saved <= 0;
                     end
                 end

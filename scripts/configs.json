@@ -1,0 +1,9 @@
+{
+  "baseline": {"PREDICTOR": 0, "BHT_BITS": 6, "ICACHE_BITS": 0, "DCACHE_BITS": 0},
+  "static":   {"PREDICTOR": 1, "BHT_BITS": 6, "ICACHE_BITS": 0, "DCACHE_BITS": 0},
+  "dynamic":  {"PREDICTOR": 2, "BHT_BITS": 6, "ICACHE_BITS": 0, "DCACHE_BITS": 0},
+  "icache":   {"PREDICTOR": 0, "BHT_BITS": 6, "ICACHE_BITS": 6, "DCACHE_BITS": 0},
+  "dcache":   {"PREDICTOR": 0, "BHT_BITS": 6, "ICACHE_BITS": 0, "DCACHE_BITS": 5},
+  "combined": {"PREDICTOR": 2, "BHT_BITS": 6, "ICACHE_BITS": 6, "DCACHE_BITS": 5},
+  "compact":  {"PREDICTOR": 2, "BHT_BITS": 3, "ICACHE_BITS": 3, "DCACHE_BITS": 3}
+}

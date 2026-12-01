@@ -176,7 +176,9 @@ int simulate(int argc, char** argv) {
             std::cout << "C " << core->cycles << ' ' << core->retired << ' ' << core->stall_cycles
                       << ' ' << core->load_stalls << ' ' << core->memory_stalls << ' '
                       << core->fetch_stalls << ' ' << core->branches << ' ' << core->branch_misses
-                      << ' ' << core->redirects << '\n';
+                      << ' ' << core->redirects << ' ' << core->i_hits << ' ' << core->i_misses << ' '
+                      << core->d_hits << ' ' << core->d_misses << ' ' << core->i_bus_reads << ' '
+                      << core->d_bus_reads << ' ' << core->d_bus_writes << '\n';
             core->final();
             if (trace->isOpen())
                 trace->close();

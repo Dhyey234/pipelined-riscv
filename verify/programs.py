@@ -85,7 +85,13 @@ def directed():
               u(0x17, 13, 0), addi(13, 13, 24), s(2, 20, 13, 16),
               lw(14, 20, 16), i(0x67, 15, 0, 14, 0), s(2, 20, 1, 12)]
 
+    predictor_loop = [addi(1, 0, 8), addi(1, 1, -1), NOP, NOP, NOP, NOP, b(1, 1, 0, -20)]
+    cache_policy = [u(0x37, 20, DATA_BASE), addi(1, 0, -128), s(2, 20, 1, 0),
+                    lw(2, 20), i(0x03, 3, 4, 20, 0), s(0, 20, 0, 3), lw(4, 20),
+                    s(2, 20, 1, 256), lw(5, 20), lw(6, 20, 256), lw(7, 20)]
     cases = {
+        "predictor_loop": predictor_loop, "cache_policy": cache_policy,
+        "misaligned_not_taken": [b(1, 0, 0, -2), addi(31, 0, 11)],
         "integer": alu, "lanes": memory, "control": control, "hazard": hazard,
         "jal_alignment": [j(1, 2)], "branch_alignment": [b(0, 0, 0, 2)],
         "jalr_alignment": [i(0x67, 1, 0, 0, 3)],

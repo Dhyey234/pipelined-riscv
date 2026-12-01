@@ -47,6 +47,8 @@ class Machine:
         self.stopped = False
         self.branches = 0
         self.taken_branches = 0
+        self.branch_history = []
+        self.data_accesses = []
 
     def step(self):
         if self.stopped:
@@ -107,12 +109,14 @@ class Machine:
             size, signed = LOADS[f3]
             address = (a + immediate) & MASK
             self.check_data_address(address, size, 4)
+            self.data_accesses.append((False, address))
             write = int.from_bytes(self.data[address:address + size], "little", signed=signed)
         elif opcode == 0x23 and f3 in STORES:
             size = STORES[f3]
             displacement = sign((f7 << 5) | rd, 12)
             address = (a + displacement) & MASK
             self.check_data_address(address, size, 6)
+            self.data_accesses.append((True, address))
             value = b & ((1 << (8 * size)) - 1)
             self.data[address:address + size] = value.to_bytes(size, "little")
             lane = address % 4
@@ -127,6 +131,7 @@ class Machine:
         if successor % 4:
             raise Fault(0)
         if branch_taken is not None:
+            self.branch_history.append((pc, word, branch_taken))
             self.branches += 1
             self.taken_branches += int(branch_taken)
         self.pc = successor & MASK

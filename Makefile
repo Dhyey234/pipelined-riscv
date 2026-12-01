@@ -1,24 +1,33 @@
 # All compiler invocations in the provided flow are capped at two jobs.
 VERILATOR ?= verilator
 PYTHON ?= python3
-RTL := rtl/apex_core.sv rtl/apex_decode.sv rtl/apex_execute.sv
-SIM := build/baseline/Vapex_core
+RTL := rtl/apex_core.sv rtl/apex_decode.sv rtl/apex_execute.sv rtl/apex_predict.sv rtl/apex_word_cache.sv
+CONFIG ?= baseline
+CONFIGS := $(shell $(PYTHON) -c 'import json; print(*json.load(open("scripts/configs.json")))')
+PARAMS = $(shell $(PYTHON) -c 'import json; print(*(f"-G{k}={v}" for k,v in json.load(open("scripts/configs.json"))["$(CONFIG)"].items()))')
+SIM := build/$(CONFIG)/Vapex_core
 
-.PHONY: all sim lint test
+.NOTPARALLEL:
+.SECONDARY:
+
+.PHONY: all sim lint test verify
 all: test
 
 sim: $(SIM)
 
-$(SIM): $(RTL) sim/main.cpp Makefile
+$(SIM): $(RTL) sim/main.cpp Makefile scripts/configs.json
 	mkdir -p $(@D)
-	+$(VERILATOR) --cc --exe --build -j 2 --trace -Wall --top-module apex_core \
+	+$(VERILATOR) --cc --exe --build -j 2 --trace -Wall --top-module apex_core $(PARAMS) \
 		--Mdir $(abspath $(@D)) $(RTL) $(abspath sim/main.cpp)
 
 lint:
-	$(VERILATOR) --lint-only -Wall --top-module apex_core $(RTL)
+	$(VERILATOR) --lint-only -Wall --top-module apex_core $(PARAMS) $(RTL)
 
 test: $(SIM)
-	$(PYTHON) -m verify.run --sim $(SIM) --baseline --report build/baseline-tests.json --wave build/waves/baseline.vcd
+	$(PYTHON) -m verify.run --sim $(SIM) --config $(CONFIG) --report build/$(CONFIG)-tests.json --wave build/waves/$(CONFIG).vcd
+
+verify:
+	+set -e; for name in $(CONFIGS); do $(MAKE) lint test CONFIG=$$name; done
 
 CROSS ?= riscv64-unknown-elf-
 WORKLOAD_NAMES := branch_mix array_reuse pointer_chase
