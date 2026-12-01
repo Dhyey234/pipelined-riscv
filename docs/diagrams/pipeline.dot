@@ -1,0 +1,33 @@
+digraph pipeline {
+    graph [rankdir=LR, bgcolor="#fbfdff", pad=0.28, nodesep=0.42, ranksep=0.64,
+           labelloc=t, label="APEXRV  /  IN-ORDER CORE", fontname="DejaVu Sans Bold",
+           fontsize=22, fontcolor="#18304a"];
+    node [shape=box, style="rounded,filled", fillcolor="#e8f1fb", color="#6083a7",
+          fontname="DejaVu Sans", fontsize=12, fontcolor="#142f49", margin="0.15,0.10"];
+    edge [color="#315778", fontcolor="#315778", fontname="DejaVu Sans", fontsize=10, arrowsize=0.72];
+
+    fetch [label="IF · Fetch\nPC, held response\nstatic or bimodal predictor"];
+    decode [label="ID · Decode\nsource-use decode\n2-read / 1-write register file"];
+    execute [label="EX · Execute\nforwarding and ALU\nresolve next PC and traps"];
+    memory [label="MEM · Memory\nblocking data transaction\nload extension"];
+    writeback [label="WB · Commit\nregister write\nretirement or trap"];
+
+    imem [label="Instruction port\noptional I-cache", fillcolor="#e7f6f3", color="#4e9187"];
+    dmem [label="Data port\noptional D-cache", fillcolor="#e7f6f3", color="#4e9187"];
+    observe [label="Retirement\ntrace and counters", fillcolor="#f4ebf9", color="#9675a9"];
+    {rank=same; imem; fetch;}
+    {rank=same; memory; dmem;}
+    {rank=same; writeback; observe;}
+
+    fetch -> decode [label=" IF/ID"];
+    decode -> execute [label=" ID/EX"];
+    execute -> memory [label=" EX/MEM"];
+    memory -> writeback [label=" MEM/WB"];
+    fetch -> imem [dir=both, color="#4e9187", label=" fetch"];
+    memory -> dmem [dir=both, color="#4e9187", label=" load / store"];
+    writeback -> observe [color="#9675a9", label=" event"];
+    memory -> execute [label=" ALU bypass", constraint=false, color="#b56a30", fontcolor="#86511f"];
+    writeback -> execute [label=" WB bypass", constraint=false, color="#b56a30", fontcolor="#86511f"];
+    execute -> fetch [label=" redirect / flush", constraint=false, style=dashed,
+                      color="#8e4f77", fontcolor="#784164"];
+}

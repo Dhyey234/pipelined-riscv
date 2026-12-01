@@ -115,9 +115,11 @@ int simulate(int argc, char** argv) {
     tick(false);
     tick(true);
     core->reset = 0;
+    const auto cycle_limit = number(6);
+    const auto drain_cycles = number(2) + number(4) + 6;
     bool trapped = false;
     unsigned drain = 0;
-    for (unsigned cycle = 1; cycle <= number(6); ++cycle) {
+    for (unsigned cycle = 1; cycle <= cycle_limit; ++cycle) {
         core->clk = 0;
         core->i_ready = core->d_ready = 0;
         core->eval();
@@ -132,10 +134,10 @@ int simulate(int argc, char** argv) {
         core->i_rdata = i_ack ? instruction.read() : 0;
         tick(false);
 
-        if ((core->i_req && i_ack) && core->i_addr != ir.address)
+        if (i_ack && (!core->i_req || core->i_addr != ir.address))
             throw std::runtime_error("instruction address changed with ready");
-        if ((core->d_req && d_ack) &&
-            !(Request{core->d_addr, core->d_wdata, core->d_wstrb} == dr))
+        if (d_ack && (!core->d_req ||
+            !(Request{core->d_addr, core->d_wdata, core->d_wstrb} == dr)))
             throw std::runtime_error("data fields changed with ready");
         if (d_ack && dr.mask) {
             unsigned data_mask = 0;
@@ -170,7 +172,7 @@ int simulate(int argc, char** argv) {
         data.edge(d_ack);
         if (trapped && !core->halted)
             throw std::runtime_error("core did not halt after trap");
-        if (trapped && ++drain == number(2) + number(4) + 6) {
+        if (trapped && ++drain == drain_cycles) {
             if (instruction.busy || data.busy || core->i_req || core->d_req)
                 throw std::runtime_error("outstanding bus activity after terminal drain");
             std::cout << "C " << core->cycles << ' ' << core->retired << ' ' << core->stall_cycles

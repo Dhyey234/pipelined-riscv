@@ -1,0 +1,23 @@
+digraph cache {
+    graph [rankdir=TB, bgcolor="#fbfdff", pad=0.25, nodesep=0.36, ranksep=0.47,
+           labelloc=t, label="APEXRV  /  BLOCKING WORD CACHE", fontsize=21,
+           fontname="DejaVu Sans Bold", fontcolor="#18304a"];
+    node [shape=box, style="rounded,filled", fillcolor="#e8f1fb", color="#6083a7",
+          fontname="DejaVu Sans", fontsize=12, fontcolor="#142f49", margin="0.17,0.10"];
+    edge [color="#315778", fontcolor="#315778", fontname="DejaVu Sans", fontsize=10, arrowsize=0.72];
+
+    request [label="Aligned CPU request\naddress, data, byte lanes"];
+    fields [shape=record, label="{ tag | index | 00 }"];
+    lookup [label="Read selected entry\nvalid · tag · 32-bit word"];
+    hit [label="Read hit\nreturn word this cycle", fillcolor="#e7f6f3", color="#4e9187"];
+    miss [label="Read miss\nfetch word, then fill entry", fillcolor="#fff1df", color="#b98252"];
+    store [label="Store\nwrite through and wait for ready\nmerge lanes on a hit", fillcolor="#f4ebf9", color="#9675a9"];
+    backing [label="Aligned backing-memory port\none transfer per acknowledgement"];
+    request -> fields -> lookup;
+    lookup -> hit [label=" valid + equal tag "];
+    lookup -> miss [label=" invalid or different tag "];
+    lookup -> store [label=" nonzero write strobes "];
+    { rank=same; hit; miss; store; }
+    miss -> backing [dir=both];
+    store -> backing [dir=both];
+}

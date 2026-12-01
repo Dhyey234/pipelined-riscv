@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import subprocess
 
-from verify.model import reference, sign
+from verify.model import reference
 from verify.programs import DATA_BASE, directed, randomized
 
 COUNTERS = ("cycles", "retired", "stall_cycles", "load_stalls", "memory_stalls", "fetch_stalls",
@@ -60,7 +60,7 @@ def run(sim, path, waits, seed=1, wave=None, config='baseline'):
     if predictor == 0:
         assert counters["branch_misses"] == model.taken_branches
     elif predictor == 1:
-        expected_misses = sum(taken != bool(sign(word >> 31, 1) and not (word & 0x100))
+        expected_misses = sum(taken != bool(word & 0x80000000 and not (word & 0x100))
                               for _, word, taken in model.branch_history)
         assert counters["branch_misses"] == expected_misses
 
@@ -133,7 +133,8 @@ def workload_signature(name):
         index = signature = 0
         for _ in range(128):
             index = links[index]
-            signature = ((signature << 3) & 0xffffffff) ^ (signature >> 29) ^ index
+            rotated = ((signature << 3) | (signature >> 29)) & 0xffffffff
+            signature = (rotated + index) & 0xffffffff
         return signature
     state, result = 0x12345678, 0
     for i in range(192):

@@ -47,3 +47,30 @@ build/workloads/%.elf: workloads/%.c workloads/start.S workloads/link.ld
 
 build/workloads/%.bin: build/workloads/%.elf
 	$(CROSS)objcopy -O binary $< $@
+
+YOSYS ?= yosys
+NEXTPNR ?= nextpnr-ecp5
+
+.PHONY: bench fpga
+bench: workloads
+	+set -e; for name in $(CONFIGS); do $(MAKE) sim CONFIG=$$name; done
+	$(PYTHON) -m scripts.benchmark --verilator $(VERILATOR) --compiler $(CROSS)gcc
+
+fpga:
+	$(PYTHON) -m scripts.fpga --yosys $(YOSYS) --nextpnr $(NEXTPNR)
+
+DOT ?= dot
+DIAGRAMS := docs/diagrams/pipeline.svg docs/diagrams/cache.svg
+
+.PHONY: diagrams waves export
+diagrams: $(DIAGRAMS)
+
+docs/diagrams/%.svg: docs/diagrams/%.dot
+	$(DOT) -Tsvg $< -o $@
+
+waves:
+	+$(MAKE) test CONFIG=baseline
+	$(PYTHON) -m scripts.wave
+
+export:
+	$(PYTHON) -m scripts.export

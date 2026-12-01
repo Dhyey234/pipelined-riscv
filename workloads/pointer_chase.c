@@ -9,7 +9,7 @@ u32 workload(void) {
     u32 signature = 0;
     for (u32 i = 0; i < 128; ++i) {
         index = links[index];
-        signature = (signature << 3) ^ (signature >> 29) ^ index;
+        signature = ((signature << 3) | (signature >> 29)) + index;
     }
     return signature;
 }
