@@ -1,0 +1,24 @@
+{
+  "status": "pass",
+  "programs": 46,
+  "runs": 138,
+  "random_seeds": 24,
+  "retirement_comparisons": 43005,
+  "memory_profiles": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      3,
+      0
+    ],
+    [
+      2,
+      4,
+      3
+    ]
+  ]
+}
